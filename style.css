@@ -1,0 +1,284 @@
+
+    :root {
+      --primary: #8b5cf6;
+      --secondary: #fbbf24;
+      --accent: #ec4899;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .navbar {
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .navbar-brand {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background: var(--secondary);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after {
+      width: 80%;
+    }
+    
+    .cart-badge {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .cart-badge:hover {
+      transform: scale(1.1);
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);
+      min-height: 70vh;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(236,72,153,0.3), transparent);
+      border-radius: 50%;
+      top: -100px;
+      right: -100px;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+    
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1f2937;
+      line-height: 1.2;
+    }
+    
+    .btn-primary-custom {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    }
+    
+    .btn-primary-custom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(139, 92, 246, 0.4);
+    }
+    
+    .hero-img img {
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      transition: transform 0.5s ease;
+    }
+    
+    .hero-img img:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+    
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      height: 100%;
+    }
+    
+    .feature-card:hover {
+      border-color: var(--secondary);
+      transform: translateY(-10px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .product-card {
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: none;
+      background: white;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    }
+    
+    .product-img {
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    
+    .bouquet1 { background-image: url('img/flower3.jpg'); }
+    .bouquet2 { background-image: url('img/flower4.webp'); }
+    .bouquet3 { background-image: url('img/flower1.jpeg'); }
+    
+    .price-tag {
+      background: var(--secondary);
+      color: #1f2937;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: inline-block;
+    }
+    
+    .btn-add-cart {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      border-radius: 50px;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      color: white;
+    }
+    
+    .btn-add-cart:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+      color: white;
+    }
+    
+    .nav-tabs {
+      border: none;
+      gap: 1rem;
+    }
+    
+    .nav-tabs .nav-link {
+      border: 2px solid transparent;
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      color: #6b7280;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-tabs .nav-link:hover {
+      border-color: var(--secondary);
+      color: #1f2937;
+    }
+    
+    .nav-tabs .nav-link.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      border-color: transparent;
+    }
+    
+    .carousel-item img {
+      border-radius: 20px;
+      height: 500px;
+      object-fit: cover;
+    }
+    
+    .accordion-item {
+      border: none;
+      margin-bottom: 1rem;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .accordion-button {
+      background: white;
+      font-weight: 600;
+      color: #1f2937;
+      padding: 1.25rem;
+    }
+    
+    .accordion-button:not(.collapsed) {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      box-shadow: none;
+    }
+    
+    .accordion-button::after {
+      filter: brightness(0);
+    }
+    
+    .accordion-button:not(.collapsed)::after {
+      filter: brightness(0) invert(1);
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .site-footer {
+      background: linear-gradient(135deg, #1f2937, #111827);
+    }
+    
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 2rem; }
+      .section-title { font-size: 2rem; }
+    }
+
+@keyframes floatUpDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.hero-img img {
+  animation: floatUpDown 3s ease-in-out infinite;
+}

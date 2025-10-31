@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomCart — Fresh Flowers Delivered</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Toast -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="cartToast" class="toast" role="alert">
+      <div class="toast-header">
+        <strong class="me-auto">🛒 BloomCart</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+      </div>
+      <div class="toast-body">Item added to cart!</div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3 mb-4 fixed-top" data-aos="fade-down">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🌸 BloomCart</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav gap-lg-4">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#shop">Shop</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="cart-badge d-none d-lg-block" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+        🛒 Cart (<span id="cartCount">0</span>)
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end" id="cartOffcanvas">
+    <div class="offcanvas-header">
+      <h5>Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartItems">
+        <p class="text-muted text-center">Your cart is empty</p>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between mb-3">
+        <strong>Total:</strong>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn btn-primary-custom w-100">Checkout</button>
+    </div>
+  </div>
+
+  <main style="padding-top: 80px;">
+    <!-- Hero -->
+    <header id="home" class="hero py-5 d-flex align-items-center" data-aos="fade-up">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-4" data-aos="fade-right">
+            <h2 class="fw-bold mb-4">Brighten their day with fresh, locally-grown bouquets</h2>
+            <p class="mb-4 fs-5">Handmade arrangements, same-day delivery in select cities. Sustainable sourcing, seasonal blooms.</p>
+            <a class="btn btn-primary-custom" href="#shop">Shop Bestsellers →</a>
+          </div>
+         <div class="col-md-6" data-aos="fade-left">
+  <div class="hero-img">
+    <img class="w-75 ms-5" src="img/flower2.webp" alt="Flowers">
+  </div>
+</div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Features -->
+ <section class="container py-5" data-aos="fade-up">
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="feature-card text-center">
+            <div class="feature-icon mx-auto">🌱</div>
+            <h4 class="fw-bold mb-3">Locally Sourced</h4>
+            <p class="text-muted">We partner with nearby growers to cut transportation and keep flowers fresh longer.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="feature-card text-center">
+            <div class="feature-icon mx-auto">♻️</div>
+            <h4 class="fw-bold mb-3">Sustainable</h4>
+            <p class="text-muted">Compostable wraps and reduced-pesticide practices are part of our pledge.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+          <div class="feature-card text-center">
+            <div class="feature-icon mx-auto">✂️</div>
+            <h4 class="fw-bold mb-3">Handmade</h4>
+            <p class="text-muted">Each bouquet is arranged by a local florist with care and attention to detail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container py-5" data-aos="fade-up">
+      <h3 class="section-title text-center mb-5 d-block">More about BloomCart</h3>
+      <ul class="nav nav-tabs justify-content-center mb-4">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#overview">Overview</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#delivery">Delivery</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#care">Care</button>
+        </li>
+      </ul>
+      <div class="tab-content shadow-sm p-4 rounded bg-white">
+        <div class="tab-pane fade show active" id="overview">
+          <p class="lead">BloomCart hand-selects seasonal flowers from local farms and arranges them with sustainable packaging. We focus on freshness and supporting local growers.</p>
+        </div>
+        <div class="tab-pane fade" id="delivery">
+          <p class="lead">We offer standard and express delivery. Same-day options are available in selected cities for orders placed before 2pm. Tracking information is sent via email.</p>
+        </div>
+        <div class="tab-pane fade" id="care">
+          <p class="lead">Each bouquet includes care instructions. Basic tips: trim stems, replace water daily, and keep blooms cool to extend vase life.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="container py-5" data-aos="fade-up">
+      <h3 class="section-title text-center mb-5 d-block">Featured Bouquets</h3>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in">
+          <div class="product-card card shadow-sm h-100">
+            <div class="product-img bouquet1"></div>
+            <div class="card-body text-center">
+              <h4 class="fw-bold mb-3">Sunrise Posy</h4>
+              <p class="price-tag mb-3">$39</p>
+              <p class="text-muted mb-4">Bright yellows and oranges — perfect for celebrations.</p>
+              <button class="btn btn-add-cart w-100" onclick="addToCart('Sunrise Posy', 39)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="product-card card shadow-sm h-100">
+            <div class="product-img bouquet2"></div>
+            <div class="card-body text-center">
+              <h4 class="fw-bold mb-3">Blushing Romance</h4>
+              <p class="price-tag mb-3">$54</p>
+              <p class="text-muted mb-4">Soft pinks and roses for intimate moments.</p>
+              <button class="btn btn-add-cart w-100" onclick="addToCart('Blushing Romance', 54)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="product-card card shadow-sm h-100">
+            <div class="product-img bouquet3"></div>
+            <div class="card-body text-center">
+              <h4 class="fw-bold mb-3">Meadow Mix</h4>
+              <p class="price-tag mb-3">$46</p>
+              <p class="text-muted mb-4">Wildflower-inspired, sustainably grown.</p>
+              <button class="btn btn-add-cart w-100" onclick="addToCart('Meadow Mix', 46)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="container py-5" data-aos="fade-up">
+      <h3 class="section-title text-center mb-5 d-block">Recent Creations</h3>
+      <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=1200" class="d-block w-100" alt="Flowers">
+          </div>
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=1200" class="d-block w-100" alt="Flowers">
+          </div>
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1464297162577-f5295c892194?w=1200" class="d-block w-100" alt="Flowers">
+          </div>
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?w=1200" class="d-block w-100" alt="Flowers">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container py-5" data-aos="fade-up">
+      <h3 class="section-title text-center mb-5 d-block">Frequently Asked Questions</h3>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">
+              Do you offer same-day delivery?
+            </button>
+          </h2>
+          <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Same-day delivery is available for orders placed before 2pm in select cities. Delivery options are shown at checkout.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
+              Can I request a custom bouquet?
+            </button>
+          </h2>
+          <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes — for custom orders please contact our florists via the Contact page. We'll confirm availability of specific flowers and provide a quote.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">
+              What is your returns and refund policy?
+            </button>
+          </h2>
+          <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              If your flowers arrive damaged or are significantly different than pictured, contact us within 48 hours with photos and order details and we will arrange a replacement or refund.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">
+              How do I care for my bouquet?
+            </button>
+          </h2>
+          <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Trim stems, refresh water daily, keep in a cool place away from direct sunlight and drafts. Detailed care instructions are included with each arrangement.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container text-center py-5" data-aos="fade-up">
+      <h3 class="section-title mb-4 d-block">Get in touch</h3>
+      <p class="lead">Questions about orders or custom requests?</p>
+      <p>Email <a href="mailto:hello@bloomcart.example" class="text-decoration-none fw-bold" style="color: var(--primary)">hello@bloomcart.example</a> or call (555) 123-4567.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+<footer class="site-footer bg-dark text-white py-5 mt-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-md-start text-center mb-3 mb-md-0">
+        <h5 class="fw-bold mb-2">🌸 BloomCart</h5>
+        <p class="mb-0">Fresh flowers delivered with care. Locally sourced, sustainably grown.</p>
+      </div>
+
+      <div class="col-md-6 text-md-end text-center text-white-50">
+        <small>© 2025 BloomCart — All Rights Reserved</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 700, once: true });
+
+    let cart = [];
+    const toast = new bootstrap.Toast(document.getElementById('cartToast'));
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+      toast.show();
+    }
+
+    function updateCart() {
+      const cartCount = document.getElementById('cartCount');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      
+      cartCount.textContent = cart.length;
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="text-muted text-center">Your cart is empty</p>';
+        cartTotal.textContent = '$0';
+      } else {
+        let html = '<div class="list-group">';
+        let total = 0;
+        cart.forEach((item, i) => {
+          total += item.price;
+          html += `<div class="list-group-item d-flex justify-content-between align-items-center">
+            <span>${item.name}</span>
+            <span class="fw-bold">$${item.price}</span>
+          </div>`;
+        });
+        html += '</div>';
+        cartItems.innerHTML = html;
+        cartTotal.textContent = '$' + total;
+      }
+    }
+  </script>
+</body>
+</html>
